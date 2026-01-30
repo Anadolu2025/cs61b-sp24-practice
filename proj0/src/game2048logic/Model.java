@@ -85,6 +85,13 @@ public class Model {
      * */
     public boolean emptySpaceExists() {
         // TODO: Task 2. Fill in this function.
+        for(int i=0;i<=board.size()-1;i++){
+            for(int j=0;j<=board.size()-1;j++){
+                if(tile(i,j)==null){
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
@@ -95,6 +102,18 @@ public class Model {
      */
     public boolean maxTileExists() {
         // TODO: Task 3. Fill in this function.
+        for(int i=0;i<=board.size()-1;i++){
+            for(int j=0;j<=board.size()-1;j++){
+                Tile t=tile(i,j);
+                if(t==null){
+                    continue;
+                }
+                /**创立Tile class的一个instance*/
+                 if(t.value()==MAX_PIECE){
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
@@ -106,6 +125,36 @@ public class Model {
      */
     public boolean atLeastOneMoveExists() {
         // TODO: Fill in this function.
+        if(emptySpaceExists()==true){
+            return  true;
+        }
+        for(int i=0;i<=board.size()-1;i++) {
+            for (int j = 0; j <= board.size() - 1; j++) {
+                if(i-1>=0){
+                    if(tile(i,j).value()==tile(i-1,j).value()){
+                        return true;
+                    }
+                }
+                if(j-1>=0){
+                    if(tile(i,j).value()==tile(i,j-1).value()){
+                        return true;
+                    }
+                }
+                if(i+1<=board.size() - 1){
+                    if(tile(i,j).value()==tile(i+1,j).value()){
+                        return true;
+                    }
+                }
+                if(j+1<=board.size() - 1){
+                    if(tile(i,j).value()==tile(i,j+1).value()){
+                        return true;
+                    }
+                }
+
+
+            }
+        }
+
         return false;
     }
 
@@ -127,6 +176,36 @@ public class Model {
         Tile currTile = board.tile(x, y);
         int myValue = currTile.value();
         int targetY = y;
+        if(currTile==null){
+            return;
+        }
+        for(int i=y+1;i+1<=board.size();i++){
+            if(board.tile(x,i)==null){
+                continue;
+            }
+            if(board.tile(x,i).value()!=myValue){
+                if((i-1)!=y){
+                    /**
+                     * 我一开始没有这个条件，其实很有问题
+                     */
+                    board.move(x,i-1,currTile);
+                }
+                return;
+            }
+            if(board.tile(x,i).value()==myValue){
+                if(board.tile(x,i).wasMerged()==true){
+                    board.move(x,i-1,currTile);
+                    return;
+                }
+                board.move(x,i,currTile);
+                return;
+            }
+        }
+        board.move(x,board.size()-1,currTile);
+        /**
+         * 一直在null，就会跳出循环，然后只要把tile移到最底下就可以了！
+         */
+
 
         // TODO: Tasks 5, 6, and 10. Fill in this function.
     }
@@ -138,10 +217,31 @@ public class Model {
      * */
     public void tiltColumn(int x) {
         // TODO: Task 7. Fill in this function.
+        for(int i=board.size()-2;i>=0;i--){
+            if(board.tile(x,i)==null){
+                continue;
+            }
+            moveTileUpAsFarAsPossible(x, i);
+        }
     }
 
     public void tilt(Side side) {
         // TODO: Tasks 8 and 9. Fill in this function.
+        board.setViewingPerspective(side);
+        for(int i=board.size()-1;i>=0;i--){
+            tiltColumn(i);
+        }
+        for(int i=0;i<=board.size()-1;i++){
+            for(int j=0;j<=board.size()-1;j++){
+                if(tile(i,j)==null){
+                    continue;
+                }
+                if(tile(i,j).wasMerged()==true){
+                    score=+tile(i,j).value();
+                }
+            }
+        }
+        board.setViewingPerspective(Side.NORTH);
     }
 
     /** Tilts every column of the board toward SIDE.

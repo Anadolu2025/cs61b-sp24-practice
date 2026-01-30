@@ -51,7 +51,7 @@ public enum Side {
     int y(int x, int y, int size) {
         return _row0 * (size - 1) - x * _dcol + y * _drow;
     }
-
+    /** 这个很巧妙，我一开始以为是放大坐标，其实是和东南西北的方向有关系，
     /** Parameters describing this Side, as documented in the comment at the
      *  start of this class. */
     private final int _row0, _col0, _drow, _dcol;

@@ -183,6 +183,10 @@ public class TestMultipleMoves {
                 {0, 0, 0, 0}
         }, 0);
 
+
+
+
+
         checkTilt(model, new Model(new int[][]{
                 {0, 0, 0, 0},
                 {0, 0, 0, 2},
